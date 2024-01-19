@@ -14,7 +14,6 @@ Build di un applicazione
         - gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
 
 Applicazione di esempio
-- si veda l'applicazione **[tst_20230810](wiki/apps-description/tst_20230810apps)**
 - si veda l'applicazione **[tst_20230810](wiki/tst_20230810apps_2)**
 
 
