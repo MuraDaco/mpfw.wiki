@@ -15,6 +15,7 @@ Build di un applicazione
 
 Applicazione di esempio
 - si veda l'applicazione **[tst_20230810](wiki/apps-description/tst_20230810apps)**
+- si veda l'applicazione **[tst_20230810](wiki/tst_20230810apps_2)**
 
 
 - configurazione della toolchain
