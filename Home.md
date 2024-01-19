@@ -1,2 +1,4 @@
 Welcome to the mpfw wiki!
-**[getting start](wiki/Getting-start)**
+- **[Getting start (build & run apps)](wiki/Getting-start)**
+- **[Modules structure description](wiki/Modules-description)**
+- **[Apps description (scope, use & implementation)](wiki/Apps-description)**

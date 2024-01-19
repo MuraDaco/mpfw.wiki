@@ -1,5 +1,25 @@
-- getting started
-	- build
+In questa sezione si descrivono i passi da compiere per 
+- generare il codice oggetto (eseguire il build quindi compilazione e link) di una applicazione e 
+- eseguire un applicazione il cui codice oggetto è stato generato al punto precedente
+
+Build di un applicazione
+- strumenti per il build di un applicazione
+    - toolchain
+        - la toolchain è l'insieme di comandi forniti dal produttore della piattaforma necessari per eseguire la compilazione dei file sorgenti ed il loro susseguente link in un unico file oggetto
+    - make
+        - le applicazioni make sono usate per gestire in modo efficente il build di un operazione, ad esempio perchè perdere tempo a compilare un file sorgente che, insieme ai file include da cui dipende, non è stato modificato? Usando il make questa operazione inutile non viene eseguita velocizzando così i tempi di compilazione; naturalmente il make svolge tante altre utili operazioni
+    - cmake
+        - il cmake viene usato per semplificare il lavoro di "programmazione" degli script di make; gli script di cmake sono molto più semplici ed intuitivi da programmare rispetto gli script di make
+    - script di build (si veda la directory "mpfw_code/scrp" )
+        - gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
+
+Applicazione di esempio
+- si veda l'applicazione **[tst_20230810](wiki/apps-description/tst_20230810apps)**
+
+
+- configurazione della toolchain
+    - la toolchain 
+- build
 		- build_chk.sh
 		- build_total.sh <main name> <app name> <platform name> <release or debug> <options: -r -rr -v >
 	- application execution
