@@ -7,10 +7,9 @@ Le applicazioni saranno descritte seguendo il seguente schema
 - descrizione di come avviare, ed interagire con l'applicazione
 	- naturalmente per una stessa applicazione le sue modalità di utilizzo dipendono dalla piattaforma scelta
 - descrizione del codice sorgente ovvero di come sono state implementate le funzionalità di cui al punto 1
-	- descrizione degli elementi usati
-		- se gli elementi utilizzati appartengono a moduli di libreria la loro descrizione dettagliata sarà rimandata alla sezione "doc" corrispondente
-			- si veda	
-	- descrizione di come glie lementi di cui al punto precedente sono uati
+	- descrizione degli elementi (funzioni/classi/moduli) usati
+		- se gli elementi utilizzati appartengono a moduli di libreria la loro descrizione dettagliata sarà rimandata alla sezione "doc" del modulo corrispondente
+	- descrizione di come gli elementi di cui al punto precedente sono uati
 
 
 <a name="application list"/>

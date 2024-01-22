@@ -36,21 +36,39 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
 			- non ha bisogno di nessuna opzione, ma deve essere configurato; il **[suo file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** contiene la lista delle applicazioni da buildare con tutte le relative opzioni; 
 			- chiama lo script **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)** (vedere di seguito)
 	- **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)**
-		- questo script ha i seguenti 
+		- questo script ha i seguenti
 			- parametri
-				- **<main name>**
-				- **<app name>**
-				- **<platform name>**
-				- **<release or debug>**
+				- **main name**: nome del modulo "main": main_prefix+nome (main_prefix = mpfw_code_main_; nome = tst_20230810main)
+				- **app name**: nome del modulo "app": apps_prefix+nome (apps_prefix = mpfw_code_apps_; nome = tst_20230810app)
+				- **platform name**: nome della piattaforma per cui eseguire il build
+					- piattaforme disponibili
+						- mac (adatta anche per sistemi linux)
+						- nxp
+						- stm
+						- stm32f769_disco
+				- **release or debug**: rls per release, dbg per debug
 			- opzioni
-				- -r
-				- -rr
-				- -v
+			    - -c: elimina tutti i file oggetto dei file sorgenti in modo da forzare la compilazione di tutti i file (opzione --clean-first del comando make)
+				- -r: prima di eseguire il build cancella la directory di build 
+				- -rr: non esegue il build ma semplicemente cancella un eventuale directory di build creata precedentemente
+				- -v: mostra i comandi di compilazione e di link interamente 
+		- esempio
+			- build dell'applicazione **[tst_20230810app](https://github.com/MuraDaco/mpfw_code_apps_tst_20230810app)** 
+				- con modulo "main" associato: **[tst_20230810main](https://github.com/MuraDaco/mpfw_code_main_tst_20230810main)**
+				- con piattaforma **[stm32f769_disco](https://github.com/MuraDaco/mpfw_code_main_tst_20230810main)**
+				- con versione release
+				- opzione -r 
+			- il comando sarà 
+			```shell
+			$ build_total.sh tst_20230810main tst_20230810app stm32f769_disco rls stm32f769_disco 
+			```
+
+
 
 
 <a name="application-execution"/>
 
-### application-execution	
+## application-execution	
 - application execution
 		- mac (simulation)
 			- "firmware" binary file 
