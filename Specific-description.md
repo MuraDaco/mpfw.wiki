@@ -9,4 +9,4 @@
 
 
 Di seguito la lista delle applicazioni di cui è fornita una descrizione
-- **[tst_20230810](Specific-descritption/tst_20230810apps-description)**
+- **[tst_20230810](tst_20230810apps-description)**
