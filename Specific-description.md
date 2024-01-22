@@ -1,4 +1,4 @@
-La presente sezione riguarda i moduli "apps" il cui prefisso è **[mpfw_code_apps_](https://github.com/MuraDaco/mpfw_code/tree/main/apps)**
+La presente sezione riguarda i moduli "apps" il cui prefisso è **[mpfw_code_apps_](https://github.com/MuraDaco/mpfw_code/tree/main/apps)**.
 Le applicazioni saranno descritte seguendo il seguente schema
 - descrizione degli scopi e delle funzionalità
 - descrizione di come avviare, ed interagire con l'applicazione
