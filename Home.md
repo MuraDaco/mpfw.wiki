@@ -1,10 +1,10 @@
 Welcome to the **MPFW / FW2** wiki!
 
 La presente documentazione è suddivisa in 3 parti 
-- **[Getting start](Getting-start.md)**
+- **[Getting start](Getting-start)**
     - descrizione di come iniziare subito a sviluppare una semplice applicazione con l'ambiente di sviluppo e le librerie del progetto **[MPFW / FW2](https://github.com/MuraDaco/mpfw)**
 - **[General description](General-description)**: valida per ogni applicazione salvo eccezioni che verranno debitamente evidenziate e spiegate
-	- descrizione dell'l'ambiente di sviuluppo quindi 
+	- descrizione dell'ambiente di sviuluppo quindi 
 		- la struttura delle directory di tutti i moduli/submoduli con prefisso **[mpfw_code](https://github.com/MuraDaco/mpfw/tree/main/code)**
 			- dove sono localizzati i files sorgenti (file C/C++) e i files script CMake per il build dell'applicazione
 		- nomenclatura (nome e versione) dei file

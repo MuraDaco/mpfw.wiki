@@ -1,26 +1,57 @@
-In questa sezione si descrivono i passi da compiere per 
-- generare il codice oggetto (eseguire il build quindi compilazione e link) di una applicazione e 
-- eseguire un applicazione il cui codice oggetto è stato generato al punto precedente
+<a name="introduction"/>
 
-Build di un applicazione
-- strumenti per il build di un applicazione
-    - toolchain
-        - la toolchain è l'insieme di comandi forniti dal produttore della piattaforma necessari per eseguire la compilazione dei file sorgenti ed il loro susseguente link in un unico file oggetto
-    - make
-        - le applicazioni make sono usate per gestire in modo efficente il build di un operazione, ad esempio perchè perdere tempo a compilare un file sorgente che, insieme ai file include da cui dipende, non è stato modificato? Usando il make questa operazione inutile non viene eseguita velocizzando così i tempi di compilazione; naturalmente il make svolge tante altre utili operazioni
-    - cmake
-        - il cmake viene usato per semplificare il lavoro di "programmazione" degli script di make; gli script di cmake sono molto più semplici ed intuitivi da programmare rispetto gli script di make
-    - script di build (si veda la directory "mpfw_code/scrp" )
-        - gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
+## Introduction
+In questa sezione si descrive
+- la procedura per generare il codice oggetto (eseguire il build quindi compilazione e link) di una applicazione
+- la modalità di esecuzione e di interazione di un applicazione il cui codice oggetto è stato generato al punto precedente
 
 
+<a name="application-build"/>
 
-- configurazione della toolchain
-    - la toolchain 
-- build
-		- build_chk.sh
-		- build_total.sh <main name> <app name> <platform name> <release or debug> <options: -r -rr -v >
-	- application execution
+## Application Build
+
+### preliminary remark
+Di seguito una breve ed elementare descrizione degli strumenti software usati per generare il codice oggetto (chiamato anche **"firmware"**) di un'applicazione embedded partendo dal codice sorgente scritto in C/C++
+- toolchain
+    - la toolchain è l'insieme di comandi forniti dal produttore della microprocessore usato all'interno della piattaforma necessari per eseguire la compilazione dei file sorgenti ed il loro susseguente link in un unico file oggetto
+- make
+    - le applicazioni make sono usate per gestire in modo efficente il build di un operazione, ad esempio perchè perdere tempo a compilare un file sorgente che, insieme ai file include da cui dipende, non è stato modificato? Usando il make questa operazione inutile non viene eseguita velocizzando così i tempi di compilazione; naturalmente il comando make svolge tante altre utili operazioni ed ha numerose funzionalità
+- **[cmake](https://cmake.org/)**
+    - il cmake viene usato per semplificare il lavoro di "programmazione" degli script di make; gli script di cmake sono molto più semplici ed intuitivi da programmare rispetto gli script di make
+	- cmake naturalmente usa il comando **make** o equivalenti
+- **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**
+	- warning: gli script di cui sopra si possono eseguire solo in ambiente unix-like quindi su sistemi operativi linux e OSx; in ambiente windows, attraverso la piattaforma **[msys2](https://www.msys2.org/)**, non funzionano correttamente;
+    - gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
+
+### configuration
+- configurazione
+	- configurazione della toolchain directory
+    	- la toolchain 
+
+### build-execution
+- esecuzione del build
+	- **[build_chk.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_chk.sh)**
+		- questo script 
+			- esegue il build di tutte le applicazioni e per tutte le piattaforme ad esse associate
+			- non ha bisogno di nessuna opzione, ma deve essere configurato; il **[suo file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** contiene la lista delle applicazioni da buildare con tutte le relative opzioni; 
+			- chiama lo script **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)** (vedere di seguito)
+	- **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)**
+		- questo script ha i seguenti 
+			- parametri
+				- **<main name>**
+				- **<app name>**
+				- **<platform name>**
+				- **<release or debug>**
+			- opzioni
+				- -r
+				- -rr
+				- -v
+
+
+<a name="application-execution"/>
+
+### application-execution	
+- application execution
 		- mac (simulation)
 			- "firmware" binary file 
 				- it is a mac/linux app file that can be lunch under shell console
