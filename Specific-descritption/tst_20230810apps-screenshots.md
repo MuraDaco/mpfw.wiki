@@ -2,7 +2,12 @@
 ## Lista di screenshot
 
 
-![send "01u|94305|" message](images/tst_20230810app_scsh_06.png)
+
+![build app](images/tst_20230810app_scsh_01.png)
+![run app](images/tst_20230810app_scsh_02.png)
+![run app](images/tst_20230810app_scsh_03.png)
+![run app](images/tst_20230810app_scsh_04.png)
+![run app](images/tst_20230810app_scsh_05.png)
+![run app](images/tst_20230810app_scsh_06.png)
 
 
-![send message](images/tst_20230810app_scsh_06.png)
