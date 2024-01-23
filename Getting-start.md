@@ -108,6 +108,7 @@ dbg msg on stderr -> OK ---- "<path to gmmr__github>/prjs/mpfw/code/mpfw_code" i
 		  # build di tutte le applicazioni configurate nel corrispondente file di configurazione
 		$ build_chk.sh
 		```
+	- [screenshots](Getting-start-screenshots)
 
 
 <a name="application-execution"/>
