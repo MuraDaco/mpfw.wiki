@@ -1,7 +1,9 @@
 <a name="introduction"/>
 
 ## Introduction
-La presente documentazione descrive l'applicazione "tst_20230810app" associata al modulo **[mpfw_code_apps_tst_20230810apps](https://github.com/MuraDaco/mpfw_code_apps_tst_20230810app)**
+La presente documentazione descrive l'applicazione **[tst_20230810](tst_20230810apps-description)** associata al modulo **[mpfw_code_apps_tst_20230810apps](https://github.com/MuraDaco/mpfw_code_apps_tst_20230810app)**
+
+
 
 ## Scopo e Funzionalità
 Scopo della presente applicazione è quello di verificare il funzionamento
@@ -12,6 +14,7 @@ Scopo della presente applicazione è quello di verificare il funzionamento
 
 
 ## How to
+
 
 ### How to build the application
 Per i dettagli della procedura di build dell'applicazione si veda la sezione **[Getting start / build execution](Getting-start/#build-execution)**
@@ -50,19 +53,27 @@ Per eseguire l'applicazione creata al punto precedente eseguire il seguente coma
 			- free/unlink the shared memory
 				- è necessario quando non si esegue la procedura di uscita attraverso la combinazione di tasti "ctrl-A" ma premendo ad esempio "ctrl-C"
 
+
 ### How to interact with application
 
 #### Mac/Linux platform (simulation)
 L'applicazione simula un terminale come ad esempio può essere "minicom" (linux/mac) o "hyper terminal" (windows) che riceve e/o invia messaggi sulla seriale; in questo caso il canale di comunicazione seriale è simulato attraverso una memoria condivisa tra processi. Per avere più dispositivi sul canale bisogna avviare l'applicazione su più console di terminale (al momento il massimo numero di dispositivi "virtuali" sul canale di comunicazione ammessi è di 4)
+##### Inputs
 Di seguito la lista di comandi / messaggi che l'applicazione avviata elabora
-- commandi di controllo (validi solo per la piattaforma Mac/linx)
+- commandi di controllo (validi solo per la piattaforma Mac/Linux)
     - exit
         - Ctrl-A premuto per tre volte di seguito
     - comandi di debug
         - Ctrl-B
-        - Ctrl-B
-- messaggi da inviare nel canale di comunicazione per simulare l'invio di un comando ad un dispositivo in ascolto; i messaggi che seguono sono validi per tutte le piattaforme
+        - Ctrl-D
+        - Ctrl-E
+        - Ctrl-F
+- messaggi da inviare nel canale di comunicazione per simulare l'invio di un comando ad un dispositivo in ascolto (i messaggi che seguono sono validi per tutte le piattaforme)
     - 01u|this is a test|
+##### Outputs
+
+
+
 
 #### nxp platform
 to do

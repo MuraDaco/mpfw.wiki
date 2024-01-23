@@ -13,18 +13,21 @@ In questa sezione si descrive
 ### preliminary remark
 Di seguito una breve ed elementare descrizione degli strumenti software usati per generare il codice oggetto (chiamato anche **"firmware"**) di un'applicazione embedded partendo dal codice sorgente scritto in C/C++
 - toolchain
-    - la toolchain è l'insieme di comandi forniti dal produttore della microprocessore usato all'interno della piattaforma necessari per eseguire la compilazione dei file sorgenti ed il loro susseguente link in un unico file oggetto
+    - la toolchain è l'insieme di comandi forniti dal progettista della microprocessore usato all'interno della piattaforma necessari per eseguire la compilazione dei file sorgenti ed il loro susseguente link in un unico file oggetto
+	- > [!WARNING]
+	  > il produttore/progettista del microprocessore ed il produttore della piattaforma non sempre coincidono
 - make
-    - le applicazioni make sono usate per gestire in modo efficente il build di un operazione, ad esempio perchè perdere tempo a compilare un file sorgente che, insieme ai file include da cui dipende, non è stato modificato? Usando il make questa operazione inutile non viene eseguita velocizzando così i tempi di compilazione; naturalmente il comando make svolge tante altre utili operazioni ed ha numerose funzionalità
+    - l'applicazione make è usata per gestire in modo efficente l'operazione di build, ad esempio perchè perdere tempo a compilare un file sorgente che, insieme ai file include da cui dipende, non è stato modificato? Usando il make questa operazione inutile non viene eseguita velocizzando così i tempi di build; naturalmente il comando make svolge tante altre utili operazioni ed ha numerose funzionalità
 - **[cmake](https://cmake.org/)**
     - il cmake viene usato per semplificare il lavoro di "programmazione" degli script di make; gli script di cmake sono molto più semplici ed intuitivi da programmare rispetto gli script di make
 	- cmake naturalmente usa il comando **make** o equivalenti
 - **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**
-	- warning: gli script di cui sopra si possono eseguire solo in ambiente unix-like quindi su sistemi operativi linux e OSx; in ambiente windows, attraverso la piattaforma **[msys2](https://www.msys2.org/)**, non funzionano correttamente;
+	- > [!WARNING]
+	  > questi script si possono eseguire solo in ambiente unix-like quindi su sistemi operativi linux e OSx; in ambiente windows, attraverso la piattaforma **[msys2](https://www.msys2.org/)**, non funzionano correttamente;
     - gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
 
 ### configuration
-- configurazione
+Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain; per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è già di sistema ed il make lo riconosce in automatico
 	- configurazione della toolchain directory
     	- la toolchain 
 
@@ -33,7 +36,7 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
 	- **[build_chk.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_chk.sh)**
 		- questo script 
 			- esegue il build di tutte le applicazioni e per tutte le piattaforme ad esse associate
-			- non ha bisogno di nessuna opzione, ma deve essere configurato; il **[suo file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** contiene la lista delle applicazioni da buildare con tutte le relative opzioni; 
+			- non ha bisogno di nessuna opzione, ma deve essere configurato; il **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** contiene la lista delle applicazioni da buildare con tutte le relative opzioni; 
 			- chiama lo script **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)** (vedere di seguito)
 	- **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)**
 		- questo script ha i seguenti

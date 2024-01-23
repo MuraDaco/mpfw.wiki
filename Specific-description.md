@@ -9,7 +9,7 @@ Le applicazioni saranno descritte seguendo il seguente schema
 - descrizione del codice sorgente ovvero di come sono state implementate le funzionalità di cui al punto 1
 	- descrizione degli elementi (funzioni/classi/moduli) usati
 		- se gli elementi utilizzati appartengono a moduli di libreria la loro descrizione dettagliata sarà rimandata alla sezione "doc" del modulo corrispondente
-	- descrizione di come gli elementi di cui al punto precedente sono uati
+	- descrizione di come gli elementi di cui al punto precedente sono usati
 
 
 <a name="application list"/>
