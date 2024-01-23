@@ -17,22 +17,7 @@ Scopo della presente applicazione è quello di verificare il funzionamento
 
 
 ### How to build the application
-Per i dettagli della procedura di build dell'applicazione si veda la sezione **[Getting start / build execution](Getting-start/#build-execution)**
-
-#### Mac/Linux platform (simulation)
-- ```bash
-    $ build_total.sh tst_20230810main tst_20230810app mac rls
-  ```
-
-#### nxp
-```bash
-    $ build_total.sh tst_20230810main tst_20230810app nxp rls
-```
-
-#### stm32f769_disco
-```bash
-    $ build_total.sh tst_20230810main tst_20230810app stm32f769_disco rls
-```
+Per i dettagli della procedura di build dell'applicazione si veda la sezione **[Getting start / Application build](Getting-start/#application-build)**
 
 
 <a name="How-to-run-the-application"/>
@@ -47,7 +32,7 @@ Per eseguire l'applicazione creata al punto precedente eseguire il seguente coma
   ```
 	- parameter description
 		- "3"
-			- address of device
+			- address of device on comunication channel
 		- "Master"/"Slave"
 			- "Master": set device as MASTER
 			- "Slave":  set device as SLAVE
@@ -62,18 +47,21 @@ Per eseguire l'applicazione creata al punto precedente eseguire il seguente coma
 
 #### Mac/Linux platform (simulation)
 L'applicazione simula un terminale come ad esempio può essere "minicom" (linux/mac) o "hyper terminal" (windows) che riceve e/o invia messaggi sulla seriale; in questo caso il canale di comunicazione seriale è simulato attraverso una memoria condivisa tra processi. Per avere più dispositivi sul canale bisogna avviare l'applicazione su più console di terminale (al momento il massimo numero di dispositivi "virtuali" sul canale di comunicazione ammessi è di 4)
+
 ##### Inputs
 Di seguito la lista di comandi / messaggi che l'applicazione avviata elabora
 - commandi di controllo (validi solo per la piattaforma Mac/Linux)
     - exit
         - Ctrl-A premuto per tre volte di seguito
+        - Ctrl-C è un comando del sistema operativo che chiude immediatamente il processo; da usare solo nel caso che il comando Ctrl-A non funzioni 
     - comandi di debug
         - Ctrl-B
         - Ctrl-D
         - Ctrl-E
         - Ctrl-F
-- messaggi da inviare nel canale di comunicazione per simulare l'invio di un comando ad un dispositivo in ascolto (i messaggi che seguono sono validi per tutte le piattaforme)
+- messaggi da inviare nel canale di comunicazione (i messaggi che seguono sono validi per tutte le piattaforme)
     - 01u|this is a test|
+
 ##### Outputs
 
 
