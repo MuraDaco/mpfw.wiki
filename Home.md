@@ -2,7 +2,7 @@ Welcome to the **\MP/FW\2/** wiki!
 
 La presente documentazione è suddivisa in 3 parti 
 
-## Getting start
+## [Getting start](Getting-start)
 **[Getting start](Getting-start)**
 descrizione di come iniziare subito a sviluppare una semplice applicazione con l'ambiente di sviluppo e le librerie del progetto **[MPFW / FW2](https://github.com/MuraDaco/mpfw)**
 
