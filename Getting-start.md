@@ -2,7 +2,7 @@
 
 ## Introduction
 In questa sezione si descrive
-- la procedura per generare il codice oggetto (eseguire il build quindi compilazione e link) di una applicazione
+- la procedura per generare il **codice oggetto** chiamato anche **firmware** di una applicazione embedded
 - la modalità di esecuzione e di interazione di un applicazione il cui codice oggetto è stato generato al punto precedente
 
 
@@ -11,7 +11,7 @@ In questa sezione si descrive
 ## Application Build
 
 ### preliminary remark
-Di seguito una breve ed elementare descrizione degli strumenti software usati per generare il codice oggetto (chiamato anche **"firmware"**) di un'applicazione embedded partendo dal codice sorgente scritto in C/C++
+Di seguito una breve ed elementare descrizione degli strumenti software usati per generare il codice oggetto di un'applicazione embedded partendo dal codice sorgente scritto in C/C++
 - toolchain
     - la toolchain è l'insieme di comandi forniti dal progettista della microprocessore usato all'interno della piattaforma necessari per eseguire la compilazione dei file sorgenti ed il loro susseguente link in un unico file oggetto
 > [!NOTE]
@@ -24,19 +24,36 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
 - **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**
 	- gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
 > [!WARNING]
-> questi script si possono eseguire solo in ambiente unix-like quindi su sistemi operativi linux e OSx; in ambiente windows, attraverso la piattaforma **[msys2](https://www.msys2.org/)**, non funzionano correttamente;
+> gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** si possono eseguire solo in ambiente unix-like quindi su sistemi operativi linux e OSx; in ambiente windows, attraverso la piattaforma **[msys2](https://www.msys2.org/)**, non funzionano correttamente;
 
 
-### configuration
-Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain; per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è già di sistema ed il make lo riconosce in automatico
-	- configurazione della toolchain directory
-    	- la toolchain 
+### configuration & setup
+Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati, in particolare bisogna fargli sapere dove trovare i comandi di build ovvero i comandi della toolchain; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain
+> [!NOTE]
+> per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è già di sistema ed il make lo riconosce in automatico
+Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere eseguiti nella directory del modulo **[mpfw_code](https://github.com/MuraDaco/mpfw_code)** inoltre per comodità si può aggiornare la variabile di sistema **PATH** per aggiungervi la directory degli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**, quindi riassumendo i comandi preliminari da dare prima di eseguire gli script di build sono
+
+```shell
+$ cd <path to gmmr__github>/prjs/mpfw/code/mpfw_code
+$ source scrp/sync/repo_export_path.sh --set
+  # oppure 
+$ . scrp/sync/repo_export_path.sh --set
+dbg msg on stderr -> OK ---- "/Users/work/ObsiData/gmmr__github_new/prjs/mpfw/code/mpfw_code" is a valid mpfw_code path: "cmake" subdirectroy exists
+```
+oppure
+
+```shell
+$ cd <path to gmmr__github>/prjs/mpfw/code/mpfw_code
+$ . scrp/sync/repo_export_path.sh --set
+dbg msg on stderr -> OK ---- "/Users/work/ObsiData/gmmr__github_new/prjs/mpfw/code/mpfw_code" is a valid mpfw_code path: "cmake" subdirectroy exists
+```
+
 
 ### build-execution
 - esecuzione del build
 	- **[build_chk.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_chk.sh)**
 		- questo script 
-			- esegue il build di tutte le applicazioni e per tutte le piattaforme ad esse associate
+			- esegue il build di tutte le applicazioni per tutte le piattaforme ad esse associate
 			- non ha bisogno di nessuna opzione, ma deve essere configurato; il **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** contiene la lista delle applicazioni da buildare con tutte le relative opzioni; 
 			- chiama lo script **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)** (vedere di seguito)
 	- **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)**
@@ -55,7 +72,7 @@ Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** 
 			    - -c: elimina tutti i file oggetto dei file sorgenti in modo da forzare la compilazione di tutti i file (opzione --clean-first del comando make)
 				- -r: prima di eseguire il build cancella la directory di build 
 				- -rr: non esegue il build ma semplicemente cancella un eventuale directory di build creata precedentemente
-				- -v: mostra i comandi di compilazione e di link interamente 
+				- -v: mostra i comandi di compilazione e di link interamente utile per il debug
 		- esempio
 			- build dell'applicazione **[tst_20230810app](https://github.com/MuraDaco/mpfw_code_apps_tst_20230810app)** 
 				- con modulo "main" associato: **[tst_20230810main](https://github.com/MuraDaco/mpfw_code_main_tst_20230810main)**
@@ -64,9 +81,19 @@ Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** 
 				- opzione -r 
 			- il comando sarà 
 			```shell
-			$ build_total.sh tst_20230810main tst_20230810app stm32f769_disco rls stm32f769_disco 
+			  # build dell'applicazione "tst_20230810app" su piattaforma "stm32f769_disco" versione "release"
+			$ build_total.sh tst_20230810main tst_20230810app stm32f769_disco rls
 			```
-
+			```shell
+			  # build dell'applicazione "tst_20230810app" su piattaforma "mac" versione "debug"
+			  # prima del build viene cancellata la directory di build se presente
+			  # l'output del comando mostrerà interamente i comandi di compilazione e link
+			$ build_total.sh tst_20230810main tst_20230810app mac dbg -r -v
+			```
+			```shell
+			  # build di tutte le applicazioni configurate nel corrispondente file di configurazione
+			$ build_chk.sh
+			```
 
 
 
