@@ -1,4 +1,4 @@
-Welcome to the **MPFW / FW2** wiki!
+Welcome to the **\MP/FW\2/** wiki!
 
 La presente documentazione è suddivisa in 3 parti 
 - **[Getting start](Getting-start)**
