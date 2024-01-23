@@ -30,7 +30,7 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
 ### configuration & setup
 Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati, in particolare bisogna fargli sapere dove trovare i comandi di build ovvero i comandi della toolchain; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain
 > [!NOTE]
-> per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è già di sistema ed il make lo riconosce in automatico
+> per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è di sistema ed il make lo riconosce in automatico
 
 Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere eseguiti nella directory del modulo **[mpfw_code](https://github.com/MuraDaco/mpfw_code)** inoltre per comodità si può aggiornare la variabile di sistema **PATH** per aggiungervi la directory degli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**, quindi riassumendo i comandi preliminari da dare prima di eseguire gli script di build sono
 
@@ -112,51 +112,12 @@ dbg msg on stderr -> OK ---- "<path to gmmr__github>/prjs/mpfw/code/mpfw_code" i
 
 <a name="application-execution"/>
 
-## application-execution	
-- application execution
-		- mac (simulation)
-			- "firmware" binary file 
-				- it is a mac/linux app file that can be lunch under shell console
-		- nxp platform
-			- hardware config
-			- software config
-				- application to use serial communication
-					- for example
-						- minicom (on mac/linux)
-						- hyperterminal (on windows)
-			- firmware binary file
-				- how to upload
-		- stm32f769_disco platform
-			- hardware config
-			- software config
-				- minicom
-			- firmware binary file
-				- how to upload
-	- step 0: configurazione toolchain directory
-	- step 1: build
-	- step 2: run the application
-		- l'applicazione sarà costituita da codice dipendente e indipendente dalla piattaforma
-			- se non si dispone della piattaforma hardware è possibile comunque eseguire il test del codice iondipendente dalla piattaforma eseguendo l'applicazione associata alla piattaforma [mac] (che potrebbe chiamarsi anche [linux]) che altro non è che una simulazione delle piattaforme hardware "reali" che nel caso specifico dell'applicazione tst_20230810, le uniche al momento disponibili, sono
-				- stm32f769_disco
-				- nxp
-		- platform
-			- mac (simulation)
-				- serial comunication channel simulation
-			- stm32f779_disco
-				- minicom
-					- config serial parameter
-						- buad rate: 9600
-				- switch on platform
-				- plug rs485 cables
-			- nxp
-				- run serial terminal (i.e. minicom, hyperterminal or other)
-					- config serial parameter
-						- buad rate: 9600
-				- switch on platform
-				- plug rs485 cables
-		- anche in assenza di hardware eseguendo l'applicazione per la piattaforma [mac] è possibile almeno testare i sorgenti associati ai moduli 
-			[app] e [libs/mpfw_fw2] validi per qualunque piattaforma
-	- step 3: how to use the application
-		- comandi disponibili
-			- exit:
-			- message sending
+## Application execution & interaction
+Per l'esecuzione dell'applicazione si veda la sezione  **"How to run the application"** della sua documentazione
+Per le modalità di interazione con l'applicazione si veda la sezione  **"How to interact with application"** della sua documentazione
+
+Lista delle applicazioni di cui è disponibile la documentazione
+- **[tst_20230810](tst_20230810apps-description**
+	- **[How to run the application](tst_20230810apps-description/How-to-run-the-application)**
+	- **[How to interact with the application](tst_20230810apps-description/How-to-interact-with-the-application)**
+
