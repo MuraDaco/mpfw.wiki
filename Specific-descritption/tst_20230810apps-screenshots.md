@@ -2,9 +2,7 @@
 ## Lista di screenshot
 
 
-<!-- 
-    ![send "01u|94305|" message](tst_20230810app_scsh_06)
--->
+![send "01u|94305|" message](images/tst_20230810app_scsh_06.png)
 
 
-![send message](tst_20230810app_scsh_06)
+![send message](images/tst_20230810app_scsh_06.png)
