@@ -22,9 +22,10 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
     - il cmake viene usato per semplificare il lavoro di "programmazione" degli script di make; gli script di cmake sono molto più semplici ed intuitivi da programmare rispetto gli script di make
 	- cmake naturalmente usa il comando **make** o equivalenti
 - **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**
+	- gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
 > [!WARNING]
 > questi script si possono eseguire solo in ambiente unix-like quindi su sistemi operativi linux e OSx; in ambiente windows, attraverso la piattaforma **[msys2](https://www.msys2.org/)**, non funzionano correttamente;
-    - gli script di build hanno lo scopo di evitare di digitare una serie di comandi, insieme a tutte le loro opzioni, ogni volta che si vuole eseguire il build di un applicazione o di più applicazioni insieme
+
 
 ### configuration
 Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain; per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è già di sistema ed il make lo riconosce in automatico
