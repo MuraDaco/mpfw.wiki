@@ -60,7 +60,62 @@ Di seguito la lista di comandi / messaggi che l'applicazione avviata elabora
         - Ctrl-E
         - Ctrl-F
 - messaggi da inviare nel canale di comunicazione (i messaggi che seguono sono validi per tutte le piattaforme)
-    - 01u|this is a test|
+    - descrizione del protocollo
+        - ci sono due possibili preamboli nel messaggio
+            - a lunghezza variabile
+              ```
+              # a lunghezza variabile
+                  [01u|91324|] -> il carattere terminatore del messaggio è "|"
+                   ^...^^^^^
+                   PRE SDCLT
+              ```
+            - a lunghezza fissa
+            ```
+            # lunghezza fissa
+                [01012913245678901] -> packet of 12 byte 
+                 ^....^^^^^
+                 PRE  SDCLT
+            ```
+        - PRE: preambolo costituito dai primi 3 o 4 byte
+        	- HEADER
+        		- address: 0
+        			- value: "0" in esadecimale 0x30
+        	- CODING (these values are not handled)
+        		- address: 1
+        			- values:
+        				- "1": binary coding
+        				- "2": bcd coding
+        	- LENGTH: length of the packet
+        		- with TERMINATING character (length is variable with max of 100 byte)
+        			- address: 2
+        				- value: "u"
+        			- address: 3
+        				- value: any appropriate character
+        		- fixed length 
+        			- address: 2 to 4
+        				- values: length of the packet in bcd coding 
+        - S: source
+        - D: destination
+        - C: command
+        - L: lenght of command data
+        - T: start of command data 
+    - examples
+        ```
+        - [01u|91100|]
+        	- send the command "SET MASTER" to device with addr "1"
+        - [01u|93200|]
+        	- send the command "SET SLAVE"  to device with addr "3"
+        - [01u|93305|]
+        	- send the command "SET ADDRESS"  to device with addr "3" changing its address from "3" to "5"
+        		- the device answer with packet "01u|No command recognized|"
+        - [01u|95jshud...hghgsy|]
+        	- send the packet to device with addr "5", 
+        		- the device answer with packet "01u|No command recognized|"
+        ```
+
+
+
+
 
 ##### Outputs
 
