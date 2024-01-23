@@ -31,21 +31,26 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
 Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati, in particolare bisogna fargli sapere dove trovare i comandi di build ovvero i comandi della toolchain; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain
 > [!NOTE]
 > per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è già di sistema ed il make lo riconosce in automatico
+
 Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere eseguiti nella directory del modulo **[mpfw_code](https://github.com/MuraDaco/mpfw_code)** inoltre per comodità si può aggiornare la variabile di sistema **PATH** per aggiungervi la directory degli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)**, quindi riassumendo i comandi preliminari da dare prima di eseguire gli script di build sono
 
 ```shell
+  # change directory
 $ cd <path to gmmr__github>/prjs/mpfw/code/mpfw_code
+  # update PATH variable
 $ source scrp/sync/repo_export_path.sh --set
-  # oppure 
-$ . scrp/sync/repo_export_path.sh --set
-dbg msg on stderr -> OK ---- "/Users/work/ObsiData/gmmr__github_new/prjs/mpfw/code/mpfw_code" is a valid mpfw_code path: "cmake" subdirectroy exists
+# command output
+dbg msg on stderr -> OK ---- "<path to gmmr__github>/prjs/mpfw/code/mpfw_code" is a valid mpfw_code path: "cmake" subdirectroy exists
 ```
 oppure
 
 ```shell
+  # change directory
 $ cd <path to gmmr__github>/prjs/mpfw/code/mpfw_code
+  # update PATH variable
 $ . scrp/sync/repo_export_path.sh --set
-dbg msg on stderr -> OK ---- "/Users/work/ObsiData/gmmr__github_new/prjs/mpfw/code/mpfw_code" is a valid mpfw_code path: "cmake" subdirectroy exists
+# command output
+dbg msg on stderr -> OK ---- "<path to gmmr__github>/prjs/mpfw/code/mpfw_code" is a valid mpfw_code path: "cmake" subdirectroy exists
 ```
 
 
@@ -53,48 +58,56 @@ dbg msg on stderr -> OK ---- "/Users/work/ObsiData/gmmr__github_new/prjs/mpfw/co
 - esecuzione del build
 	- **[build_chk.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_chk.sh)**
 		- questo script 
+			- per eseguire il build chiama lo script **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)** (vedere di seguito)
 			- esegue il build di tutte le applicazioni per tutte le piattaforme ad esse associate
 			- non ha bisogno di nessuna opzione, ma deve essere configurato; il **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** contiene la lista delle applicazioni da buildare con tutte le relative opzioni; 
-			- chiama lo script **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)** (vedere di seguito)
 	- **[build_total.sh](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_total.sh)**
-		- questo script ha i seguenti
-			- parametri
-				- **main name**: nome del modulo "main": main_prefix+nome (main_prefix = mpfw_code_main_; nome = tst_20230810main)
-				- **app name**: nome del modulo "app": apps_prefix+nome (apps_prefix = mpfw_code_apps_; nome = tst_20230810app)
-				- **platform name**: nome della piattaforma per cui eseguire il build
-					- piattaforme disponibili
-						- mac (adatta anche per sistemi linux)
-						- nxp
-						- stm
-						- stm32f769_disco
-				- **release or debug**: rls per release, dbg per debug
-			- opzioni
-			    - -c: elimina tutti i file oggetto dei file sorgenti in modo da forzare la compilazione di tutti i file (opzione --clean-first del comando make)
-				- -r: prima di eseguire il build cancella la directory di build 
-				- -rr: non esegue il build ma semplicemente cancella un eventuale directory di build creata precedentemente
-				- -v: mostra i comandi di compilazione e di link interamente utile per il debug
-		- esempio
-			- build dell'applicazione **[tst_20230810app](https://github.com/MuraDaco/mpfw_code_apps_tst_20230810app)** 
-				- con modulo "main" associato: **[tst_20230810main](https://github.com/MuraDaco/mpfw_code_main_tst_20230810main)**
-				- con piattaforma **[stm32f769_disco](https://github.com/MuraDaco/mpfw_code_main_tst_20230810main)**
-				- con versione release
-				- opzione -r 
-			- il comando sarà 
-			```shell
-			  # build dell'applicazione "tst_20230810app" su piattaforma "stm32f769_disco" versione "release"
-			$ build_total.sh tst_20230810main tst_20230810app stm32f769_disco rls
-			```
-			```shell
-			  # build dell'applicazione "tst_20230810app" su piattaforma "mac" versione "debug"
-			  # prima del build viene cancellata la directory di build se presente
-			  # l'output del comando mostrerà interamente i comandi di compilazione e link
-			$ build_total.sh tst_20230810main tst_20230810app mac dbg -r -v
-			```
-			```shell
-			  # build di tutte le applicazioni configurate nel corrispondente file di configurazione
-			$ build_chk.sh
-			```
-
+		- parametri
+			- **main name**: nome del modulo "main"
+				- main_prefix: mpfw_code_main_
+				- nome: tst_20230810main
+			- **app name**: nome del modulo "app"
+				- apps_prefix = mpfw_code_apps_
+				- nome: tst_20230810app)
+			- **platform name**: nome della piattaforma per cui eseguire il build
+				- piattaforme disponibili
+					- mac (adatta anche per sistemi linux)
+					- nxp
+					- stm
+					- stm32f769_disco
+			- **release or debug**: rls per release, dbg per debug
+		- opzioni
+		    - -c: elimina tutti i file oggetto dei file sorgenti in modo da forzare la compilazione di tutti i file (opzione --clean-first del comando make)
+			- -r: prima di eseguire il build cancella la directory di build 
+			- -rr: non esegue il build ma semplicemente cancella un eventuale directory di build creata precedentemente
+			- -v: mostra i comandi di compilazione e di link interamente utile per il debug
+		- output
+			- main/[module]/wsp/cmake/build_as_lib/[platform]/rls/main/module/wsp/cmake/project/subdir/v_01/[module_name].out
+				- la prima parte del path ovvero "main/[module]/wsp/cmake/build_as_lib/[platform]/rls" viene creata prima di eseguire il build
+				- la seconda parte del path quindi "main/module/wsp/cmake/project/subdir/v_01/[module_name].out" è creata durante il processo di build ed è quella che viene eliminata con le opzioni "-r" o "-rr"
+	- esempi
+		```shell
+		  # build dell'applicazione "tst_20230810app" su piattaforma "stm32f769_disco" versione "release"
+		$ build_total.sh tst_20230810main tst_20230810app stm32f769_disco rls
+		  # to find the exe/firmware application file
+		$ find main/mpfw_code_main_tst_20230810main -type f -name "*.out"
+		# command find output example
+		main/mpfw_code_main_tst_20230810main/wsp/cmake/build_as_lib/stm32f769_disco/rls/main/mpfw_code_main_tst_20230810main/wsp/cmake/project/subdir/v_01/tst_20230810main.out
+		```
+		```shell
+		  # build dell'applicazione "tst_20230810app" su piattaforma "mac" versione "debug"
+		  # prima del build viene cancellata la directory di build se presente
+		  # l'output del comando mostrerà interamente i comandi di compilazione e link
+		$ build_total.sh tst_20230810main tst_20230810app mac dbg -r -v
+		  # to find the exe/firmware application file
+		$ find main/mpfw_code_main_tst_20230810main -type f -name "*.out"
+		# command find output example
+		main/mpfw_code_main_tst_20230810main/wsp/cmake/build_as_lib/mac/rls/main/mpfw_code_main_tst_20230810main/wsp/cmake/project/subdir/v_01/tst_20230810main.out
+		```
+		```shell
+		  # build di tutte le applicazioni configurate nel corrispondente file di configurazione
+		$ build_chk.sh
+		```
 
 
 <a name="application-execution"/>
