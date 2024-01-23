@@ -70,12 +70,12 @@ Di seguito la lista di comandi / messaggi che l'applicazione avviata elabora
                    PRE SDCLT
               ```
             - a lunghezza fissa
-            ```
-            # lunghezza fissa
-                [01012913245678901] -> packet of 12 byte 
-                 ^....^^^^^
-                 PRE  SDCLT
-            ```
+              ```
+              # lunghezza fissa
+                  [01012913245678901] -> packet of 12 byte 
+                   ^....^^^^^
+                   PRE  SDCLT
+              ```
         - PRE: preambolo costituito dai primi 3 o 4 byte
         	- HEADER
         		- address: 0
@@ -97,20 +97,25 @@ Di seguito la lista di comandi / messaggi che l'applicazione avviata elabora
         - S: source
         - D: destination
         - C: command
-        - L: lenght of command data
+            - "1": set as Master
+            - "2": set as Slave
+            - "3": change address, the new address is in "T" postion
+        - L: lenght of command data (not handled yet)
         - T: start of command data 
     - examples
         ```
-        - [01u|91100|]
-        	- send the command "SET MASTER" to device with addr "1"
-        - [01u|93200|]
-        	- send the command "SET SLAVE"  to device with addr "3"
-        - [01u|93305|]
-        	- send the command "SET ADDRESS"  to device with addr "3" changing its address from "3" to "5"
-        		- the device answer with packet "01u|No command recognized|"
-        - [01u|95jshud...hghgsy|]
-        	- send the packet to device with addr "5", 
-        		- the device answer with packet "01u|No command recognized|"
+            # send the command "SET MASTER" to device with addr "1"
+            [01u|91100|]
+
+            # send the command "SET SLAVE"  to device with addr "3"
+            [01u|93200|]
+
+            # send the command "SET ADDRESS" to device with addr "3" changing its address from "3" to "5"
+            [01u|93305|]
+
+            #send the packet to device with addr "5"
+            [01u|95jshud...hghgsy|]
+        
         ```
 
 
