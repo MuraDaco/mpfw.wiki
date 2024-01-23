@@ -4,9 +4,7 @@
 Breve introduzione alla presente sezione
 
 
-<a name="introduction"/>
-
-## Introduction
+## Modules structure
 
 - mpfw_code module
     - main modules
