@@ -117,7 +117,7 @@ Per l'esecuzione dell'applicazione si veda la sezione  **"How to run the applica
 Per le modalità di interazione con l'applicazione si veda la sezione  **"How to interact with application"** della sua documentazione
 
 Lista delle applicazioni di cui è disponibile la documentazione
-- **[tst_20230810](tst_20230810apps-description**
-	- **[How to run the application](tst_20230810apps-description/How-to-run-the-application)**
-	- **[How to interact with the application](tst_20230810apps-description/How-to-interact-with-the-application)**
+- **[tst_20230810](tst_20230810apps-description)**
+	- **[How to run the application](tst_20230810apps-description/#How-to-run-the-application)**
+	- **[How to interact with the application](tst_20230810apps-description/#How-to-interact-with-the-application)**
 
