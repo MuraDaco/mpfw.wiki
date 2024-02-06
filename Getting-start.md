@@ -28,7 +28,7 @@ Di seguito una breve ed elementare descrizione degli strumenti software usati pe
 
 
 ### configuration & setup
-Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati, in particolare bisogna fargli sapere dove trovare i comandi di build ovvero i comandi della toolchain; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain
+Gli **[script di build](https://github.com/MuraDaco/mpfw_code/tree/main/scrp)** devono essere configurati, in particolare bisogna fargli sapere dove trovare i comandi di build ovvero i comandi della toolchain; il loro **[file di configurazione](https://github.com/MuraDaco/mpfw_code/blob/main/scrp/build_script_config.txt)** ha la sezione **Platform** in cui per ogni piattaforma viene impostato il path della toolchain; in particolare il path della toolchain è il path della sua directory "bin"
 > [!NOTE]
 > per la piattaforma mac/linux non è necessario impostare il path della toolchain perchè è di sistema ed il make lo riconosce in automatico
 

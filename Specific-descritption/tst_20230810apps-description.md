@@ -40,6 +40,79 @@ Per eseguire l'applicazione creata al punto precedente eseguire il seguente coma
 			- free/unlink the shared memory
 				- è necessario quando non si esegue la procedura di uscita attraverso la combinazione di tasti "ctrl-A" ma premendo ad esempio "ctrl-C"
 
+#### nxp (om13092 board - rev. D) platform
+
+##### hardware configuration
+Di seguito vengono riportati i collegamenti tra la board e i moduli hardware esterni.
+In questa applicazione è usato un solo modulo hardware quello relativo alla comunicazione rs485
+- nxp board om13092 - board rev. D
+	- J10
+		- pin  8 - red   - 3,3 Volts
+		- pin 12 - red   - 3,3 Volts
+		- pin 16 - black - GND
+		- pin 18 - black - GND
+	- J9
+		- pin  2 - white - i2c module pin SCL
+		- pin  4 - brown - i2c module pin SDA
+		- pin  6 - white - rs485 module pin DE -> tx enable
+		- pin  8 - brown - rs485 module pin RE -> rx enable
+	- J13
+		- pin 13 - violet - usart TX -> rs485 module pin DI
+		- pin 15 - yellow - usart RX -> rs485 module pin RO
+	- i2c board
+		- pin VCC - red
+		- pin SDA - brown
+		- pin SCL - white
+		- pin GND - black
+	- rs485 board
+		- pin DI  - violet
+		- pin DE  - brown
+		- pin RE  - white
+		- pin RO  - yellow
+		- pin VCC - red
+		- B-      - BLACK
+		- A+      - RED
+		- pin GND - black
+> [!NOTE]
+> i colori associati ai pin fanno riferimento alle immagini della board
+![board front](images/board_nxp_om13092/front.jpeg)
+![board back 01](images/board_nxp_om13092/back_01.jpeg)
+![board back 02](images/board_nxp_om13092/back_02.jpeg)
+![board back 03](images/board_nxp_om13092/back_03.jpeg)
+![board back 04](images/board_nxp_om13092/back_04.jpeg)
+![rs485 board front](images/board_nxp_om13092/rs485_module_front.jpeg)
+
+
+#### stm32f769_disco (stm32f769_disco board - rev. b02) platform
+
+##### hardware configuration
+Di seguito vengono riportati i collegamenti tra la board e i moduli hardware esterni.
+In questa applicazione è presente un solo modulo hardware quello relativo alla comunicazione rs485
+- stm32f769_disco
+	- CN11
+		- pin  4 - red    - 3,3 Volts
+		- pin  6 - black  - GND
+	- CN13
+		- pin  5 - green  - rs485 module pin DE -> tx enable
+		- pin  3 - yellow - rs485 module pin RE -> rx enable
+		- pin  2 - blue   - usart6 TX -> rs485 module pin DI
+		- pin  1 - gray   - usart6 RX -> rs485 module pin RO
+	- rs485 board
+		- pin DI  - blue
+		- pin DE  - green
+		- pin RE  - yellow
+		- pin RO  - gray
+		- pin VCC - red/white
+		- B-      - BLACK
+		- A+      - RED
+		- pin GND - black/white
+> [!NOTE]
+> i colori associati ai pin fanno riferimento alle immagini della board
+![board front](images/board_stm32f769_disco/front_01.jpeg)
+![board front](images/board_stm32f769_disco/front_02.jpeg)
+![board back 01](images/board_stm32f769_disco/back.jpeg)
+
+
 
 <a name="How-to-interact-with-the-application"/>
 
