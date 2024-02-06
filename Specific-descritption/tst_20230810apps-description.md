@@ -75,6 +75,7 @@ In questa applicazione è usato un solo modulo hardware quello relativo alla com
 		- pin GND - black
 > [!NOTE]
 > i colori associati ai pin fanno riferimento alle immagini della board
+
 ![board front](images/board_nxp_om13092/front.jpeg)
 ![board back 01](images/board_nxp_om13092/back_01.jpeg)
 ![board back 02](images/board_nxp_om13092/back_02.jpg)
@@ -108,6 +109,7 @@ In questa applicazione è presente un solo modulo hardware quello relativo alla 
 		- pin GND - black/white
 > [!NOTE]
 > i colori associati ai pin fanno riferimento alle immagini della board
+
 ![board front 1](images/board_stm32f769_disco/front_01.jpeg)
 ![board front 2](images/board_stm32f769_disco/front_02.jpg)
 ![board back 1](images/board_stm32f769_disco/back.jpg)
